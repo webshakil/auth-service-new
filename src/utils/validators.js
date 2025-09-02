@@ -10,10 +10,12 @@ export const authValidators = {
     //   .isMobilePhone()
     //   .withMessage('Valid phone number is required')
     //to support all phone
+    //git push origin main --force
     body('phone')
-  .optional()
   .isMobilePhone('any', { strictMode: false })
   .withMessage('Valid phone number is required')
+
+ 
 
   ],
 
