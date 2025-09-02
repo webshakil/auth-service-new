@@ -19,17 +19,25 @@ export const authValidators = {
 
   ],
 
-  sendOTP: [
-    body('email')
-      .optional()
-      .isEmail()
-      .normalizeEmail(),
-    body('phone')
-      .optional()
-      .isMobilePhone()
-    //to allow all numbers
+  // sendOTP: [
+  //   body('email')
+  //     .optional()
+  //     .isEmail()
+  //     .normalizeEmail(),
+  //   body('phone')
+  //     .optional()
+  //     .isMobilePhone()
+  //   //to allow all numbers
 
-  ],
+  // ],
+  sendOTP: [
+  body('email')
+    .optional()
+    .isEmail(),  // Remove .normalizeEmail()
+  body('phone')
+    .optional()
+    .isMobilePhone()
+],
 
   // verifyOTP: [
   //   body('identifier')

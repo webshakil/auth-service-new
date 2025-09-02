@@ -65,7 +65,7 @@ export class AuthController {
   static async checkUser(req, res) {
     try {
       const { email, phone } = req.body;
-  
+
       // Require both email and phone for the combination check
       const errors = AuthController._collectValidationErrors(
         { email, phone },
@@ -118,6 +118,7 @@ export class AuthController {
 
   // Send email OTP
   static async sendEmailOTP(req, res) {
+    console.log('Raw request body:', req.body);
     try {
       const { email, phone } = req.body; // phone optional here
 
@@ -135,6 +136,7 @@ export class AuthController {
 
       // 1. Check if user exists in SngEngine users table
       const sngineUser = await User.checkSngineUser(email, phone || '');
+      console.log('Checking SngEngine user:', { email, phone, sngineUser });
       if (!sngineUser.exists) {
         return res.status(404).json({
           success: false,
