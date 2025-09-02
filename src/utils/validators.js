@@ -16,9 +16,14 @@ export const authValidators = {
       .optional()
       .isEmail()
       .normalizeEmail(),
+    // body('phone')
+    //   .optional()
+    //   .isMobilePhone()
+    //to allow all numbers
     body('phone')
-      .optional()
-      .isMobilePhone()
+  .optional()
+  .isMobilePhone('any', { strictMode: false })
+  .withMessage('Valid phone number is required')
   ],
 
   // verifyOTP: [
