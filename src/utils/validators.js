@@ -6,9 +6,15 @@ export const authValidators = {
       .isEmail()
       .normalizeEmail()
       .withMessage('Valid email is required'),
+    // body('phone')
+    //   .isMobilePhone()
+    //   .withMessage('Valid phone number is required')
+    //to support all phone
     body('phone')
-      .isMobilePhone()
-      .withMessage('Valid phone number is required')
+  .optional()
+  .isMobilePhone('any', { strictMode: false })
+  .withMessage('Valid phone number is required')
+
   ],
 
   sendOTP: [
@@ -16,14 +22,11 @@ export const authValidators = {
       .optional()
       .isEmail()
       .normalizeEmail(),
-    // body('phone')
-    //   .optional()
-    //   .isMobilePhone()
-    //to allow all numbers
     body('phone')
-  .optional()
-  .isMobilePhone('any', { strictMode: false })
-  .withMessage('Valid phone number is required')
+      .optional()
+      .isMobilePhone()
+    //to allow all numbers
+
   ],
 
   // verifyOTP: [
