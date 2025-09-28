@@ -1,28 +1,19 @@
-FROM node:20-alpine
+# Use Node.js LTS lightweight image
+FROM node:18-alpine
 
+# Set working directory
 WORKDIR /app
 
-# Copy package files
+# Copy package.json and install dependencies
 COPY package*.json ./
+RUN npm install --production
 
-# Install dependencies
-RUN npm ci --only=production && npm cache clean --force
-
-# Copy source code
+# Copy the rest of the code
 COPY . .
 
-# Create logs directory
-RUN mkdir -p logs
-
-# Create non-root user
-RUN addgroup -g 1001 -S nodejs
-RUN adduser -S nodejs -u 1001
-
-# Change ownership
-RUN chown -R nodejs:nodejs /app
-
-USER nodejs
-
+# Expose your service port
 EXPOSE 3001
 
-CMD ["npm", "start"]
+# Start the service
+CMD ["node", "src/app.js"]
+
